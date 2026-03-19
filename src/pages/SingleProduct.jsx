@@ -32,13 +32,14 @@ function SingleProduct() {
     setQuantity(1);
   };
 
-  if (!product) return <ProductSkelentonCard/>
+  if (!product) return <ProductSkelentonCard />;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-4 md:py-10 grid lg:grid-cols-2 gap-12">
+    <div className="max-w-6xl mx-auto px-4 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      {/* IMAGE SECTION */}
       <div>
         <div className="w-full">
-          <div className="aspect-square md:aspect-4/3 lg:aspect-square overflow-hidden rounded-2xl min-h-[410]">
+          <div className="aspect-square sm:aspect-[4/3] lg:aspect-square overflow-hidden rounded-xl">
             <img
               src={mainImage}
               alt={product?.name}
@@ -47,11 +48,16 @@ function SingleProduct() {
           </div>
         </div>
 
-        <div className="flex gap-4 mt-6 justify-center">
+        {/* THUMBNAILS */}
+        <div className="flex gap-3 mt-4 justify-center flex-wrap">
           {product?.images?.map((image, index) => (
             <img
               key={index}
-              className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 transition  ${mainImage === image ? "border-[#ff7d1a] scale-105" : "border-transparent"}`}
+              className={`w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg cursor-pointer border-2 transition ${
+                mainImage === image
+                  ? "border-[#ff7d1a] scale-105"
+                  : "border-transparent"
+              }`}
               src={image}
               onClick={() => setMainImage(image)}
               alt=""
@@ -60,44 +66,59 @@ function SingleProduct() {
         </div>
       </div>
 
+      {/* DETAILS SECTION */}
       <div className="lg:mt-[10%]">
-        <p className="text-[#ff7d1a] uppercase text-sm font-bold tracking-widest">
+        <p className="text-[#ff7d1a] uppercase text-xs sm:text-sm font-bold tracking-widest">
           {product?.brand}
         </p>
-        <h1 className="text-4xl font-bold mt-4">{product?.name}</h1>
-        <p className="text-gray-500 mt-6">{product?.description}</p>
 
-        <div className="mt-6">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mt-2 sm:mt-4">
+          {product?.name}
+        </h1>
+
+        <p className="text-gray-500 mt-4 sm:mt-6 text-sm sm:text-base">
+          {product?.description}
+        </p>
+
+        {/* PRICE */}
+        <div className="mt-6 flex items-center justify-between sm:block">
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold">{product?.price}</span>
-            <span className="bg-black text-white text-sm px-2 py-1 rounded-md">
+            <span className="text-2xl sm:text-3xl font-bold">
+              ${product?.price}
+            </span>
+            <span className="bg-black text-white text-xs sm:text-sm px-2 py-1 rounded-md">
               50%
             </span>
           </div>
 
-          <p className="text-gray-400 line-through">{product?.price}</p>
+          <p className="text-gray-400 line-through text-sm sm:mt-2">
+            ${product?.price}
+          </p>
         </div>
 
-        <div className="mt-8 flex flex-col lg:flex-row gap-4">
-          <div className="flex items-center justify-between bg-gray-100 px-4 py-3 rounded-xl lg:w-40">
+        {/* ACTIONS */}
+        <div className="mt-6 sm:mt-8 flex flex-col lg:flex-row gap-4">
+          {/* QUANTITY */}
+          <div className="flex items-center justify-between bg-gray-100 px-4 py-3 rounded-xl w-full lg:w-40">
             <button
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="text-orange-500 text-xl font-bold cursor-pointer"
+              className="text-orange-500 text-xl font-bold"
             >
               -
             </button>
             <span>{quantity}</span>
             <button
               onClick={() => setQuantity((q) => q + 1)}
-              className="text-orange-500 text-xl font-bold cursor-pointer"
+              className="text-orange-500 text-xl font-bold"
             >
               +
             </button>
           </div>
 
+          {/* ADD TO CART */}
           <button
             onClick={handleClick}
-            className="flex-1 shrink-0 bg-orange-500 py-3 rounded-xl font-bold flex items-center justify-center gap-3 cursor-pointer shadow-md hover:shadow-xl transition duration-300 text-white"
+            className="w-full lg:flex-1 bg-orange-500 py-3 rounded-xl font-bold flex items-center justify-center gap-3 shadow-md hover:shadow-xl transition duration-300 text-white"
           >
             <img src="/images/icon-cart.svg" className="w-5" alt="" />
             Add to Cart
