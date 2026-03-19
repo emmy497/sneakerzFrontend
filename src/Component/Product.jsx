@@ -76,7 +76,9 @@ function Product() {
             </span>
           </div>
 
-          <p className="text-gray-400">{product.price}</p>
+        
+            <p className="text-gray-400 line-through">{product.price}</p>
+         
         </div>
 
         <div className="mt-8 flex flex-col lg:flex-row gap-4">

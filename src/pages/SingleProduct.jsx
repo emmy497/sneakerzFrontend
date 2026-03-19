@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useState, useContext, useEffect } from "react";
 import { CartContext } from "../Component/contexts/CartContext";
 import api from "../assets/api";
+import ProductSkelentonCard from "../Component/ProductSkelentonCard";
 
 function SingleProduct() {
   const { addToCart } = useContext(CartContext);
@@ -31,7 +32,7 @@ function SingleProduct() {
     setQuantity(1);
   };
 
-  if (!product) return <div className="max-w-4xl mx-auto p-6">Loading...</div>;
+  if (!product) return <ProductSkelentonCard/>
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-4 md:py-10 grid lg:grid-cols-2 gap-12">
@@ -74,7 +75,7 @@ function SingleProduct() {
             </span>
           </div>
 
-          <p className="text-gray-400">{product?.price}</p>
+          <p className="text-gray-400 line-through">{product?.price}</p>
         </div>
 
         <div className="mt-8 flex flex-col lg:flex-row gap-4">

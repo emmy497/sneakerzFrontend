@@ -25,7 +25,7 @@ function Home() {
   const paged = products.slice(start, start + itemsPerPage);
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-8 py-6 max-w-7xl mx-auto lg:px-8 px-4 md:mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-8 py-6 max-w-7xl mx-auto lg:px-8 px-4 md:mt-8">
         {loading
           ? Array.from({ length: itemsPerPage }).map((_, i) => (
               <SkeletonCard key={i} />

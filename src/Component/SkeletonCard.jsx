@@ -14,3 +14,5 @@ export default function SkeletonCard() {
     </div>
   );
 }
+
+
