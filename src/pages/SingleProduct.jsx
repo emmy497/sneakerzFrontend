@@ -102,14 +102,14 @@ function SingleProduct() {
           <div className="flex items-center justify-between bg-gray-100 px-4 py-3 rounded-xl w-full lg:w-40">
             <button
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="text-orange-500 text-xl font-bold"
+              className="text-orange-500 text-xl font-bold cursor-pointer"
             >
               -
             </button>
             <span>{quantity}</span>
             <button
               onClick={() => setQuantity((q) => q + 1)}
-              className="text-orange-500 text-xl font-bold"
+              className="text-orange-500 text-xl font-bold cursor-pointer"
             >
               +
             </button>
@@ -120,7 +120,11 @@ function SingleProduct() {
             onClick={handleClick}
             className="w-full lg:flex-1 bg-orange-500 py-3 rounded-xl font-bold flex items-center justify-center gap-3 shadow-md hover:shadow-xl transition duration-300 text-white"
           >
-            <img src="/images/icon-cart.svg" className="w-5" alt="" />
+            <img
+              src="/images/icon-cart.svg"
+              className="w-5  brightness-0 invert cursor-pointer"
+              alt=""
+            />
             Add to Cart
           </button>
         </div>
